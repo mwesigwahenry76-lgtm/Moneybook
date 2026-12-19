@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Money Book</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d17">
+<link id="ic" rel="icon" href="">
+<link id="ai" rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0b0d17;--card:#151a2e;--ink:#f2f4ff;--mut:#9aa3d6;--line:#2c3460;--gold:#ffc83d;--in:#3ddc97;--out:#ff6b6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:16px;overflow-x:hidden}
+h1,h2{font-weight:900;margin:0;letter-spacing:.2px}
+h1{font-size:26px}h2{font-size:22px}
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.top svg{width:48px;height:48px;flex:none}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum div,.box,.qb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.sum small{display:block;color:var(--mut);font-size:12px;font-weight:800}
+.sum b{font-size:16px;font-weight:900;word-break:break-word}
+.box,.qb{margin-bottom:14px}
+.qb{border:2px solid var(--gold)}
+.qt{margin:0 0 10px;font-weight:900;font-size:17px}
+input{width:100%;font:inherit;font-weight:800;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button{font:inherit;font-weight:800;padding:11px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--gold);color:#241a00;border-color:var(--gold);font-weight:900}
+button.big{flex:1;padding:16px 10px}
+.ok{color:var(--in);font-weight:900;margin:0 0 8px}
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:12px}
+table{border-collapse:collapse;min-width:620px;width:100%;font-size:14px}
+#bt,.bud{min-width:0}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:#1b2140;font-weight:900;color:var(--gold)}
+td.n{text-align:right;white-space:nowrap}
+.in{color:var(--in)}.out{color:var(--out)}.neg{color:var(--out)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.card{text-align:left;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:block}
+.card b{display:block;font-size:17px;font-weight:900}
+.card small{color:var(--mut);font-weight:800}
+.card i{font-style:normal;font-size:26px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.h{color:var(--mut);font-size:13px;font-weight:800}
+.x{padding:4px 10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@keyframes zin{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes zback{from{opacity:0;transform:scale(1.1)}to{opacity:1;transform:none}}
+@keyframes zout{from{opacity:1;transform:none}to{opacity:0;transform:scale(1.08)}}
+#app.enter{animation:zin .35s ease both}
+#app.back{animation:zback .35s ease both}
+#app.leave{animation:zout .2s ease both}
+@media (prefers-reduced-motion:reduce){#app.enter,#app.back,#app.leave{animation:none}}
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle at 50% 40%,#1d2250,#0b0d17 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .6s,transform .6s}
+#splash.gone{opacity:0;transform:scale(1.15);pointer-events:none}
+#slogo{width:120px;height:120px;animation:coin 1.3s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes coin{from{opacity:0;transform:perspective(600px) scale(.2) rotateY(-540deg)}to{opacity:1;transform:none}}
+.wt{font:900 34px/1.15 system-ui,-apple-system,Arial,sans-serif;margin:22px 0 6px;animation:rise .8s .9s ease both}
+.wt span{color:var(--gold)}
+.tg{color:var(--mut);margin:0;animation:rise .8s 1.3s ease both}
+.bar{width:160px;height:6px;border-radius:6px;background:#1b2140;margin-top:26px;overflow:hidden;animation:rise .5s 1.5s ease both}
+.bar i{display:block;height:100%;width:0;background:var(--gold);animation:fill 1.2s 1.6s ease forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fill{to{width:100%}}
+a.btn{display:inline-block;text-decoration:none;font-weight:900;padding:11px 16px;border-radius:10px;background:var(--gold);color:#241a00}
+@media (prefers-reduced-motion:reduce){#splash,#splash *{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div id="slogo"></div><h1 class="wt">Welcome to<br><span>Money Book</span></h1><p class="tg">Track it. Budget it. Own it.</p><div class="bar"><i></i></div></div>
+<div id="app"></div>
+<script>
+var LOGO='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#f0a500"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#0b0d17"/><circle cx="32" cy="32" r="23" fill="url(#g)"/><circle cx="32" cy="32" r="18" fill="none" stroke="#9a6500" stroke-width="2.5"/><text x="32" y="42" text-anchor="middle" font-size="28" font-weight="900" font-family="Arial,sans-serif" fill="#7a4d00">$</text></svg>';
+function mk(i){return LOGO.replace('id="g"','id="'+i+'"').replace('url(#g)','url(#'+i+')')}
+document.getElementById('slogo').innerHTML=mk('gs');
+var uri='data:image/svg+xml,'+encodeURIComponent(LOGO);
+document.getElementById('ic').href=uri;
+var K='money-app-v2',S={s:[]},sec=null,Q=null,cur={},app=document.getElementById('app');
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5)}
+var LK=K,USER=null,UID=null,COL=null,last={},started=false,timer=null;
+function loadLocal(){try{var raw=localStorage.getItem(LK)||localStorage.getItem(K);if(raw){S=JSON.parse(raw);return}var old=localStorage.getItem('expense-tracker-v1');if(old){var o=JSON.parse(old);S.s.push({id:uid(),type:'exp',name:'Expense book',open:o.open,set:o.set,rows:o.rows})}}catch(e){}}
+function save(){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}clearTimeout(timer);timer=setTimeout(push,500)}
+function push(){if(!COL)return;var seen={};S.s.forEach(function(x,i){seen[x.id]=1;var d=JSON.parse(JSON.stringify(x));d.ord=i;var j=JSON.stringify(d);if(last[x.id]!==j){last[x.id]=j;COL.doc(x.id).set(d).catch(function(){delete last[x.id]})}});Object.keys(last).forEach(function(id){if(!seen[id]){delete last[id];COL.doc(id).delete().catch(function(){})}})}
+function applySnap(qs){
+  if(qs.metadata.hasPendingWrites)return;
+  var docs=qs.docs.map(function(d){return d.data()}).sort(function(a,b){return (a.ord||0)-(b.ord||0)}),cloud={};
+  docs.forEach(function(d){cloud[d.id]=1;last[d.id]=JSON.stringify(d)});
+  Object.keys(last).forEach(function(id){if(!cloud[id])delete last[id]});
+  var mine=S.s.filter(function(x){return !cloud[x.id]&&last[x.id]===undefined});
+  S.s=docs.map(function(d){var c=JSON.parse(JSON.stringify(d));delete c.ord;return c}).concat(mine);
+  if(sec)sec=S.s.filter(function(x){return x.id===sec.id})[0]||sec;
+  try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}
+  if(mine.length)save();
+  if(started&&!sec&&$('nm')&&!$('nm').innerHTML)home();
+}
+function f(n){return Number(n).toLocaleString('en-US')}
+function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+function $(i){return document.getElementById(i)}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function fd(s){var p=(s||'').split('-');return p.length==3?p[2]+'/'+p[1]+'/'+p[0]:''}
+function go(fn,back){app.className='leave';setTimeout(function(){fn();window.scrollTo(0,0);app.className=back?'back':'enter'},200)}
+function expTot(x){var b=x.open||0,ti=0,to=0;(x.rows||[]).forEach(function(r){if(r.t==='in'){b+=r.amt;ti+=r.amt}else{b-=r.amt;to+=r.amt}});return{b:b,ti:ti,to:to}}
+function home(){
+  sec=null;
+  app.innerHTML='<div class="top">'+LOGO+'<h1>Money Book</h1></div><p class="qt">Your books (tap one to open it)</p><div class="grid">'+
+  S.s.map(function(x){return '<button class="card" data-id="'+x.id+'"><i>'+({exp:'📒',bud:'🎯',trk:'📊'}[x.type])+'</i><b>'+esc(x.name)+'</b><small>'+(x.type==='exp'?'Balance '+f(expTot(x).b):x.type==='trk'?'Left '+f((x.limit||0)-(x.spent||[]).reduce(function(a,r){return a+r.amt},0)):(x.items||[]).length+' wishlist items')+'</small></button>'}).join('')+'</div>'+
+  (S.s.length?'':'<p class="h">No books yet. Make your first one below.</p>')+
+  '<p class="qt">Start a new separate book</p><div class="row"><button class="pri" id="ne">+ New expense tracker</button><button class="pri" id="nb">+ New budget</button><button class="pri" id="nt">+ New budget tracker</button></div><div id="nm" style="margin-top:14px"></div><p class="h" id="who" style="margin-top:16px"></p>';
+  app.querySelectorAll('.card').forEach(function(b){b.onclick=function(){sec=S.s.filter(function(x){return x.id==b.dataset.id})[0];go(viewOf(sec))}});
+  $('who').textContent='Works fully offline. Your books are saved on this phone.';
+  $('ne').onclick=function(){newQ('exp')};$('nb').onclick=function(){newQ('bud')};$('nt').onclick=function(){newQ('trk')};
+}
+function newQ(t){Q=$('nm');Q.className='qb';ask({t:'Name this '+(t==='exp'?'expense tracker':t==='trk'?'budget tracker':'budget')+' (example: Business, School, Home)',ph:'Book name',next:function(v){
+  sec=t==='exp'?{id:uid(),type:'exp',name:v,open:0,set:false,rows:[]}:t==='trk'?{id:uid(),type:'trk',name:v,limit:0,spent:[]}:{id:uid(),type:'bud',name:v,custody:0,items:[]};
+  S.s.push(sec);save();go(viewOf(sec))}})}
+function topbar(){return '<div class="top"><button id="bk">← Home</button><h2>'+esc(sec.name)+'</h2></div>'}
+function bind(){$('bk').onclick=function(){go(home,true)};var d=$('dl'),a=false;d.onclick=function(){if(!a){a=true;d.textContent='Tap again to delete this book';setTimeout(function(){a=false;d.textContent='Delete this book'},4000);return}S.s=S.s.filter(function(x){return x!==sec});save();go(home,true)}}
+var DEL='<div class="foot"><button id="dl">Delete this book</button></div><p class="h">Amounts are in UGX. Everything is saved on this phone.</p>';
+function ask(o){
+  Q.innerHTML=(o.msg?'<p class="ok">'+o.msg+'</p>':'')+'<p class="qt">'+o.t+'</p><input id="a" type="'+(o.type||'text')+'" '+(o.type==='number'?'inputmode="decimal" step="any" ':'')+'placeholder="'+(o.ph||'')+'" value="'+(o.val||'')+'"><div class="row"><button class="pri" id="ok">Next</button>'+(o.skip?'<button id="sk">Skip</button>':'')+'</div>';
+  var a=$('a');a.focus();
+  function g(){var v=a.value.trim();if(!v&&!o.skip)return;o.next(v)}
+  $('ok').onclick=g;a.onkeydown=function(e){if(e.key==='Enter')g()};
+  if(o.skip)$('sk').onclick=function(){o.next('')};
+}
+function choice(o){
+  Q.innerHTML=(o.msg?'<p class="ok">'+o.msg+'</p>':'')+'<p class="qt">'+o.t+'</p><div class="row">'+o.opts.map(function(x,i){return '<button class="big" data-i="'+i+'">'+x+'</button>'}).join('')+'</div>';
+  Q.querySelectorAll('button').forEach(function(b){b.onclick=function(){o.next(+b.dataset.i)}});
+}
+function expView(){
+  app.innerHTML=topbar()+'<div class="sum"><div><small>Total in</small><b id="ti">0</b></div><div><small>Total out</small><b id="to">0</b></div><div><small>Balance</small><b id="bl">0</b></div></div><div id="q" class="qb"></div><div class="wrap"><table><thead><tr><th rowspan="2">No.</th><th colspan="2">Amount in</th><th colspan="2">Amount out</th><th colspan="2">Remarks</th><th rowspan="2">Balance</th><th rowspan="2">Date</th></tr><tr><th>Amount</th><th>From</th><th>Amount</th><th>For</th><th>Cost</th><th>Item</th></tr></thead><tbody id="tb"></tbody></table></div><div class="foot"><button id="undo">Undo last entry</button></div>'+DEL;
+  bind();Q=$('q');
+  $('undo').onclick=function(){if(sec.rows.length){sec.rows.pop();save();expRender()}};
+  expRender();if(sec.set)typeQ();else openQ();
+}
+function expRender(){
+  var bal=sec.open||0,ti=0,to=0,h='<tr><td>0</td><td colspan="6">Opening balance</td><td class="n '+(bal<0?'neg':'')+'">'+f(bal)+'</td><td></td></tr>';
+  sec.rows.forEach(function(r,i){
+    if(r.t==='in'){bal+=r.amt;ti+=r.amt}else{bal-=r.amt;to+=r.amt}
+    var cost=r.items.map(function(x){return x.cost==null?'–':f(x.cost)}).join('<br>'),item=r.items.map(function(x){return esc(x.item)}).join('<br>');
+    h+='<tr><td>'+(i+1)+'</td>'+(r.t==='in'?'<td class="n in">'+f(r.amt)+'</td><td>'+esc(r.who)+'</td><td>–</td><td>–</td>':'<td>–</td><td>–</td><td class="n out">'+f(r.amt)+'</td><td>'+esc(r.who)+'</td>')+'<td class="n">'+(cost||'–')+'</td><td>'+(item||'–')+'</td><td class="n '+(bal<0?'neg':'')+'">'+f(bal)+'</td><td>'+fd(r.date)+'</td></tr>';
+  });
+  $('tb').innerHTML=h;$('ti').textContent=f(ti);$('to').textContent=f(to);var b=$('bl');b.textContent=f(bal);b.className=bal<0?'neg':'';
+}
+function openQ(){ask({t:'What money do you start with today in UGX? Type 0 if none, or a minus number (like -70000) if you owe.',type:'number',ph:'0',next:function(v){sec.open=Number(v)||0;sec.set=true;save();expRender();typeQ()}})}
+function typeQ(msg){choice({msg:msg,t:'Is this money coming in or going out?',opts:['Money in','Money out'],next:function(i){cur={t:i?'out':'in',items:[]};amtQ()}})}
+function amtQ(){ask({t:'How much was it?',type:'number',ph:'e.g. 19900',next:function(v){cur.amt=Math.abs(Number(v))||0;whoQ()}})}
+function whoQ(){ask({t:cur.t==='in'?'Who or where did it come from?':'What was the money spent on?',ph:cur.t==='in'?'e.g. Grace':'e.g. Flour and groundnuts',next:function(v){cur.who=v;itemQ()}})}
+function itemQ(){ask({t:cur.items.length?'Name another item (or skip to finish).':'Remarks: name an item you bought or sold (you can skip).',ph:'e.g. Flour',skip:true,next:function(v){if(!v){dateQ();return}cur.it=v;costQ()}})}
+function costQ(){ask({t:'What was the cost of '+esc(cur.it)+'?',type:'number',ph:'e.g. 7900',skip:true,next:function(v){cur.items.push({item:cur.it,cost:v?Number(v):null});choice({t:'Add another item to the remarks?',opts:['Yes','No'],next:function(i){i?itemQ():dateQ()}})}})}
+function dateQ(){ask({t:'What is the date?',type:'date',val:today(),next:function(v){sec.rows.push({t:cur.t,amt:cur.amt,who:cur.who,items:cur.items,date:v||today()});save();expRender();typeQ('Saved to your table ✓')}})}
+function budView(){
+  app.innerHTML=topbar()+'<div class="box"><p class="qt">Money in present custody (UGX)</p><input id="cu" type="number" inputmode="decimal" value="'+(sec.custody||0)+'"></div><div class="box"><p class="qt">Add to wishlist</p><input id="wi" placeholder="Item to buy in future"><input id="wc" type="number" inputmode="decimal" placeholder="Price (UGX)" style="margin-top:8px"><div class="row"><button class="pri" id="wa">Add item</button></div></div><div class="wrap"><table class="bud"><thead><tr><th>No.</th><th>Wishlist</th><th>Cost</th><th>Balance</th><th></th></tr></thead><tbody id="bt"></tbody></table></div><p id="bs" class="qt"></p>'+DEL;
+  bind();
+  $('cu').oninput=function(){sec.custody=Number($('cu').value)||0;save();budRender()};
+  $('wa').onclick=function(){var n=$('wi').value.trim(),c=Number($('wc').value);if(!n)return;sec.items.push({item:n,cost:Math.abs(c)||0});save();$('wi').value='';$('wc').value='';budRender();$('wi').focus()};
+  budRender();
+}
+function budRender(){
+  var bal=sec.custody||0,tot=0;
+  $('bt').innerHTML=sec.items.map(function(x,i){bal-=x.cost;tot+=x.cost;return '<tr><td>'+(i+1)+'</td><td>'+esc(x.item)+'</td><td class="n">'+f(x.cost)+'</td><td class="n '+(bal<0?'neg':'in')+'">'+f(bal)+'</td><td><button class="x" data-i="'+i+'" aria-label="Remove">×</button></td></tr>'}).join('')||'<tr><td colspan="5">Nothing on your wishlist yet.</td></tr>';
+  $('bt').querySelectorAll('.x').forEach(function(b){b.onclick=function(){sec.items.splice(+b.dataset.i,1);save();budRender()}});
+  var need=Math.max(0,tot-(sec.custody||0));
+  $('bs').innerHTML='Wishlist total: '+f(tot)+'<br>'+(need?'<span class="out">Still needed: '+f(need)+'</span>':'<span class="in">You can afford everything ✓</span>');
+}
+function viewOf(x){return x.type==='exp'?expView:x.type==='trk'?trkView:budView}
+function trkView(){
+  app.innerHTML=topbar()+'<div class="box"><p class="qt">My budget for this period (UGX)</p><input id="lm" type="number" inputmode="decimal" value="'+(sec.limit||0)+'"></div><div class="sum"><div><small>Budget</small><b id="tl">0</b></div><div><small>Spent</small><b id="ts">0</b></div><div><small>Left</small><b id="tr">0</b></div></div><div class="box"><div style="height:14px;border-radius:8px;background:var(--bg);overflow:hidden"><div id="pf" style="height:100%;width:0;background:var(--in);transition:width .4s,background .4s"></div></div></div><div class="box"><p class="qt">Add spending</p><input id="sw" placeholder="What did you spend on?"><input id="sa" type="number" inputmode="decimal" placeholder="Amount (UGX)" style="margin-top:8px"><div class="row"><button class="pri" id="sb">Add spending</button></div></div><div class="wrap"><table class="bud"><thead><tr><th>No.</th><th>Spent on</th><th>Amount</th><th>Remaining</th><th>Date</th><th></th></tr></thead><tbody id="st"></tbody></table></div>'+DEL;
+  bind();
+  $('lm').oninput=function(){sec.limit=Number($('lm').value)||0;save();trkRender()};
+  $('sb').onclick=function(){var w=$('sw').value.trim(),a=Math.abs(Number($('sa').value))||0;if(!w||!a)return;sec.spent.push({what:w,amt:a,date:today()});save();$('sw').value='';$('sa').value='';trkRender();$('sw').focus()};
+  trkRender();
+}
+function trkRender(){
+  var rem=sec.limit||0,tot=0;
+  $('st').innerHTML=sec.spent.map(function(r,i){rem-=r.amt;tot+=r.amt;return '<tr><td>'+(i+1)+'</td><td>'+esc(r.what)+'</td><td class="n out">'+f(r.amt)+'</td><td class="n '+(rem<0?'neg':'in')+'">'+f(rem)+'</td><td>'+fd(r.date)+'</td><td><button class="x" data-i="'+i+'" aria-label="Remove">×</button></td></tr>'}).join('')||'<tr><td colspan="6">No spending yet.</td></tr>';
+  $('st').querySelectorAll('.x').forEach(function(b){b.onclick=function(){sec.spent.splice(+b.dataset.i,1);save();trkRender()}});
+  var lim=sec.limit||0,left=lim-tot,pct=lim?Math.min(100,tot/lim*100):(tot?100:0);
+  $('tl').textContent=f(lim);$('ts').textContent=f(tot);var r=$('tr');r.textContent=f(left);r.className=left<0?'neg':'';
+  var p=$('pf');p.style.width=pct+'%';p.style.background=pct>=100?'var(--out)':pct>=80?'var(--gold)':'var(--in)';
+}
+function hideSplash(){var x=$('splash');if(!x)return;x.classList.add('gone');setTimeout(function(){x.remove()},650)}
+function start(){loadLocal();setTimeout(function(){hideSplash();started=true;home();app.className='enter'},3000)}
+start();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
